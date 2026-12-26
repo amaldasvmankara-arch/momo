@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#f3f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1a22" media="(prefers-color-scheme: dark)">
+<title>MOMO</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <button id="openChats">Chats</button>
+  <div class="who"><h1 id="title">MOMO</h1><small>Demo mode, not real AI</small></div>
+  <button id="openSettings">Settings</button>
+</header>
+<main id="log" aria-live="polite"></main>
+<p id="error" role="alert" hidden></p>
+<footer>
+  <textarea id="input" rows="1" maxlength="2000" placeholder="Kuch bhi likho..." aria-label="Message"></textarea>
+  <button id="send">Send</button>
+</footer>
+
+<dialog id="chats">
+  <h2>Chats</h2>
+  <button id="newChat" class="main">New chat</button>
+  <ul id="list"></ul>
+  <button class="close">Close</button>
+</dialog>
+
+<dialog id="settings">
+  <h2>Settings</h2>
+  <label>Her name <input id="sName" maxlength="30"></label>
+  <label>What she calls you <input id="sUser" maxlength="30"></label>
+  <label>Tone
+    <select id="sTone">
+      <option value="calm">Calm and caring</option>
+      <option value="playful">Playful</option>
+      <option value="witty">Witty</option>
+    </select>
+  </label>
+  <label>Backstory (saved for real AI later) <textarea id="sStory" rows="4" maxlength="2000"></textarea></label>
+  <button id="save" class="main">Save settings</button>
+  <button id="backup">Save backup file</button>
+  <label>Restore a backup <input id="restore" type="file" accept=".json,application/json"></label>
+  <button class="close">Close</button>
+</dialog>
+
+<script src="ai-provider.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
