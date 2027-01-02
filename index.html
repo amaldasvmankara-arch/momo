@@ -3,49 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<meta name="theme-color" content="#f3f1ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1c1a22" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#32101f">
 <title>MOMO</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <button id="openChats">Chats</button>
-  <div class="who"><h1 id="title">MOMO</h1><small>Demo mode, not real AI</small></div>
-  <button id="openSettings">Settings</button>
-</header>
-<main id="log" aria-live="polite"></main>
-<p id="error" role="alert" hidden></p>
-<footer>
-  <textarea id="input" rows="1" maxlength="2000" placeholder="Kuch bhi likho..." aria-label="Message"></textarea>
-  <button id="send">Send</button>
-</footer>
+<div class="ambient ambient-one" aria-hidden="true"></div>
+<div class="ambient ambient-two" aria-hidden="true"></div>
+<div class="app-shell">
+  <header class="topbar glass-panel">
+    <button id="openMenu" class="icon-button" aria-label="Open menu"><span class="menu-glyph">☰</span></button>
+    <div class="brand-block"><div class="brand-mark">☾</div><div class="brand-copy"><h1 id="title">MOMO</h1><small><i class="status-dot"></i> your quiet little space</small></div></div>
+    <button id="openSettings" class="icon-button" aria-label="Settings">⚙</button>
+  </header>
+  <main id="log" aria-live="polite"></main>
+  <p id="error" role="alert" hidden></p>
+  <footer class="composer-wrap">
+    <div class="composer glass-panel">
+      <button id="attach" class="attach-button" aria-label="More options" title="More options">＋</button>
+      <textarea id="input" rows="1" maxlength="2000" placeholder="Type a message..." aria-label="Message"></textarea>
+      <button id="send" class="send-button" aria-label="Send message" title="Send">↑</button>
+    </div>
+    <small class="composer-note">MOMO · Demo mode</small>
+  </footer>
+</div>
 
-<dialog id="chats">
-  <h2>Chats</h2>
-  <button id="newChat" class="main">New chat</button>
-  <ul id="list"></ul>
-  <button class="close">Close</button>
+<dialog id="menuDialog" class="glass-dialog menu-dialog">
+  <div class="dialog-head"><div><span class="eyebrow">YOUR SPACE</span><h2>Menu</h2></div><button class="icon-button close" aria-label="Close">×</button></div>
+  <button id="newChat" class="menu-action primary-action"><span>＋</span><span><b>New chat</b><small>Start a fresh conversation</small></span></button>
+  <button id="openChats" class="menu-action"><span>▤</span><span><b>Chat history</b><small>Find your previous conversations</small></span></button>
+  <button id="menuSettings" class="menu-action"><span>⚙</span><span><b>Settings & Theme Studio</b><small>Personalise your MOMO</small></span></button>
+  <div class="menu-foot">A little space of your own.</div>
 </dialog>
 
-<dialog id="settings">
-  <h2>Settings</h2>
-  <label>Her name <input id="sName" maxlength="30"></label>
-  <label>What she calls you <input id="sUser" maxlength="30"></label>
-  <label>Tone
-    <select id="sTone">
-      <option value="calm">Calm and caring</option>
-      <option value="playful">Playful</option>
-      <option value="witty">Witty</option>
-    </select>
-  </label>
-  <label>Backstory (saved for real AI later) <textarea id="sStory" rows="4" maxlength="2000"></textarea></label>
-  <button id="save" class="main">Save settings</button>
-  <button id="backup">Save backup file</button>
-  <label>Restore a backup <input id="restore" type="file" accept=".json,application/json"></label>
-  <button class="close">Close</button>
+<dialog id="chats" class="glass-dialog">
+  <div class="dialog-head"><div><span class="eyebrow">YOUR CONVERSATIONS</span><h2>Chats</h2></div><button class="icon-button close" aria-label="Close">×</button></div>
+  <label class="search-box"><span>⌕</span><input id="chatSearch" type="search" placeholder="Search chats..."></label>
+  <section id="pinnedSection" class="chat-section"><h3>✦ Pinned chats</h3><div id="pinnedList" class="chat-list pinned-list"></div></section>
+  <section class="chat-section"><h3>All chats</h3><div id="list" class="chat-list"></div></section>
+  <button id="newChatFromHistory" class="wide-button">＋ New chat</button>
+</dialog>
+
+<dialog id="settings" class="glass-dialog settings-dialog">
+  <div class="dialog-head"><div><span class="eyebrow">MAKE IT YOURS</span><h2>Settings</h2></div><button class="icon-button close" aria-label="Close">×</button></div>
+  <section class="settings-section"><h3>Personality</h3>
+    <label>Her name <input id="sName" maxlength="30"></label>
+    <label>What she calls you <input id="sUser" maxlength="30"></label>
+    <label>Tone<select id="sTone"><option value="calm">Calm and caring</option><option value="playful">Playful</option><option value="witty">Witty</option></select></label>
+    <label>Personality / backstory<textarea id="sStory" rows="3" maxlength="2000"></textarea></label>
+    <button id="save" class="wide-button">Save settings</button>
+  </section>
+  <section class="settings-section theme-section"><div class="section-title"><div><span class="eyebrow">APPEARANCE</span><h3>Theme Studio</h3></div><span class="theme-chip">DEEP BURGUNDY</span></div>
+    <div class="theme-preview"><div class="preview-orb"></div><div class="preview-card"><span>MOMO</span><small>Quiet luxury · Glass UI</small></div></div>
+    <label class="colour-row">Main colour <input id="themeColor" type="color" value="#76243d"></label>
+    <label>Colour intensity <input id="themeSaturation" type="range" min="15" max="100" value="62"><small class="range-hint">Muted ↔ vivid</small></label>
+    <label>Lightness / darkness <input id="themeLightness" type="range" min="8" max="48" value="25"><small class="range-hint">Deeper ↔ brighter</small></label>
+    <label class="colour-row">Accent colour <input id="accentColor" type="color" value="#c58b9b"></label>
+    <label>Glass blur <input id="glassBlur" type="range" min="0" max="30" value="18"><small class="range-hint"><span id="blurValue">18</span> px</small></label>
+    <label>Glass transparency <input id="glassAlpha" type="range" min="8" max="40" value="20"><small class="range-hint">More transparent ↔ more solid</small></label>
+    <div class="theme-actions"><button id="resetTheme" class="secondary-button">Reset theme</button><button id="saveTheme" class="wide-button">Save appearance</button></div>
+  </section>
+  <section class="settings-section"><h3>Chat data</h3>
+    <button id="backup" class="secondary-button">Save backup file</button>
+    <label>Restore a backup <input id="restore" type="file" accept=".json,application/json"></label>
+    <small class="privacy-note">Chats are stored in this browser on this phone. Keep a backup file somewhere safe if you want protection against browser data being cleared.</small>
+  </section>
 </dialog>
 
 <script src="ai-provider.js"></script>
